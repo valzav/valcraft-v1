@@ -4,7 +4,9 @@
 </p>
 
 > [!WARNING]
-> This version of Valcraft is deprecated. Valcraft v2 is coming to replace it.
+> This is Valcraft v1. It is archived and gets no more updates. Its replacement is [valzav/valcraft](https://github.com/valzav/valcraft), a new plugin with different skills.
+>
+> This repository was `valzav/valcraft` before. Use `valzav/valcraft-v1` to install v1.
 
 A software factory in your repository.
 
@@ -119,7 +121,7 @@ Choose the application you use for coding agents. Foreman's native subagent back
 <summary>Claude Code</summary>
 
 ```bash
-claude plugin marketplace add valzav/valcraft
+claude plugin marketplace add valzav/valcraft-v1
 claude plugin install valcraft@valcraft
 ```
 
@@ -131,7 +133,7 @@ The Claude Code plugin registers one Stop hook, a POSIX shell script. It keeps a
 <summary>OpenAI Codex</summary>
 
 ```bash
-codex plugin marketplace add valzav/valcraft
+codex plugin marketplace add valzav/valcraft-v1
 codex plugin add valcraft@valcraft
 ```
 
@@ -145,7 +147,7 @@ Start a new Codex session afterwards.
 Import the repository from the team dashboard under **Plugins → Add Marketplace**, or use the CLI:
 
 ```bash
-agent plugin marketplace add https://github.com/valzav/valcraft
+agent plugin marketplace add https://github.com/valzav/valcraft-v1
 ```
 
 Then install `valcraft` from the Cursor Plugins UI. The CLI has no `plugin install` command. Use the repository as the marketplace source, not a skill directory.
@@ -162,7 +164,7 @@ Add the skills source to your project or global `opencode.json`:
   "$schema": "https://opencode.ai/config.json",
   "skills": {
     "urls": [
-      "https://raw.githubusercontent.com/valzav/valcraft/main/plugins/valcraft/skills/"
+      "https://raw.githubusercontent.com/valzav/valcraft-v1/main/plugins/valcraft/skills/"
     ]
   },
   "permission": { "skill": "allow" }
@@ -181,7 +183,7 @@ The URL requires a public repository. To load from a clone, use `"skills": { "pa
 To update every installed harness at once, run `scripts/update-valcraft.sh` from a clone, or download it, read it, and run it. It runs the commands below for each CLI that already has Valcraft and skips the rest. A CLI that cannot report its state fails the run. `--dry-run` prints the commands instead.
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/valzav/valcraft/main/scripts/update-valcraft.sh
+curl -fsSLO https://raw.githubusercontent.com/valzav/valcraft-v1/main/scripts/update-valcraft.sh
 sh update-valcraft.sh --dry-run
 sh update-valcraft.sh
 ```
